@@ -1,0 +1,36 @@
+# Smithery configuration for MCP for ManyChat
+# Schema: https://smithery.ai/docs/build/project-config
+# Remote HTTP MCP — server hosted at https://api.mcp.ai/p_manychat
+
+name: mcp-for-manychat
+displayName: "MCP for ManyChat"
+description: >
+  Conecte a sua conta do ManyChat ao Claude, ChatGPT, Cursor ou ao seu agente pela API oficial do ManyChat, com a sua chave de API (plano Pro). O agente acha e etiqueta contatos, atualiza campos, dispara um fluxo para um contato e revisa tags, campos personalizados, growth tools e automações. Várias contas por workspace, feito para agência. Envio e exclusão pedem a sua confirmação. Hospedado: uma URL, nada para instalar. Beta.
+
+version: 0.1.0
+license: MIT
+homepage: https://github.com/mcp-dir/mcp-for-manychat
+repository: https://github.com/mcp-dir/mcp-for-manychat
+
+tags:
+  - manychat
+  - instagram
+  - whatsapp
+  - messenger
+  - chatbot
+  - marketing-automation
+  - crm
+
+# Remote HTTP MCP — sem startCommand local (servidor já hospedado)
+startCommand:
+  type: http
+  url: https://api.mcp.ai/p_manychat
+
+auth:
+  type: oauth2
+  resourceMetadataUrl: https://api.mcp.ai/p_manychat/.well-known/oauth-protected-resource
+  fallback:
+    type: agent-auth
+    description: >
+      Para clientes sem OAuth 2.1. O agente expõe uma tool authenticate(token).
+      Usuário gera o JWT em https://app.mcp.ai/agent-auth e cola no chat.

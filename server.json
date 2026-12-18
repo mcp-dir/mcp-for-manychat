@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mcp-dir/mcp-for-manychat",
+  "title": "MCP for ManyChat (official API, beta)",
+  "description": "Run your ManyChat from AI agents via the official API: contacts, tags, fields, flows.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/mcp-dir/mcp-for-manychat",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.mcp.ai/p_manychat"
+    }
+  ]
+}
